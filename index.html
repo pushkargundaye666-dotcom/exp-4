@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Webpage Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #content {
+      margin: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Content Update</h1>
+  <div id="content">Click the button to see a welcome message!</div>
+  <button id="updateBtn">Update Content</button>
+
+  <script>
+    // Array of personalized messages for Pushkar
+    const messages = [
+      "Welcome Pushkar! Hi there, glad to see you.",
+      "Hello Pushkar! Hope you're having a great day.",
+      "Hi Pushkar! Welcome back to the dynamic page.",
+      "Hey Pushkar! Sending you a warm hello.",
+      "Welcome Pushkar! Keep clicking for more greetings."
+    ];
+
+    let index = 0;
+
+    // Get references to DOM elements
+    const contentDiv = document.getElementById("content");
+    const button = document.getElementById("updateBtn");
+
+    // Add event listener to button
+    button.addEventListener("click", function() {
+      contentDiv.textContent = messages[index]; // update content
+      index = (index + 1) % messages.length;    // move to next message
+    });
+  </script>
+</body>
+</html>
